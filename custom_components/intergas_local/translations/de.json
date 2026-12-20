@@ -175,6 +175,8 @@
       "boiler_return_temperature": { "name": "Rücklauf Heizkessel" },
       "burner_status": { "name": "Brennerstatus" },
       "gas_meter_ch": { "name": "Gaszähler (Heizung)" },
+      "gas_meter_ch_today": { "name": "Gaszähler (Heizung, heute)" },
+      "gas_meter_ch_previous_day": { "name": "Gaszähler (Heizung, Vortag)" },
       "boiler_ot_slave_version": { "name": "Heizkessel OpenTherm-Slave-Version" },
       "boiler_ot_protocol_version": { "name": "Heizkessel OpenTherm-Protokollversion" },
       "boiler_dhw_temperature": { "name": "Trinkwarmwassertemperatur" },
