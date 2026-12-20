@@ -464,6 +464,7 @@ API_CODES = [
     "5041",
     "5077",
     "5088",
+    "50b5",  # gas_meter_ch_previous_day (m³, divisor 100)
     "50f2",
     "623c",
     "625b",
@@ -519,6 +520,7 @@ API_CODES = [
     "8ecc",
     "8edb",
     "8ef9",
+    "99a2",  # gas_meter_ch_today (m³, divisor 100)
     "f9f2",
 ]
 
