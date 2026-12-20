@@ -549,16 +549,14 @@ def build_device_infos(entry_id: str, host: str | None) -> tuple[dict, dict, dic
         "identifiers": {(DOMAIN, f"{entry_id}_xtend")},
         "name": "Intergas Xtend",
         "manufacturer": "Intergas",
-        "model": "Xtend",
-        "via_device": (DOMAIN, entry_id),
+        "model": "Xtend"
     }
 
     xtreme_device_info = {
         "identifiers": {(DOMAIN, f"{entry_id}_xtreme")},
         "name": "Intergas Xtreme",
         "manufacturer": "Intergas",
-        "model": "Xtreme",
-        "via_device": (DOMAIN, entry_id),
+        "model": "Xtreme"
     }
 
     return device_info, xtend_device_info, xtreme_device_info
