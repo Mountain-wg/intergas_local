@@ -175,6 +175,8 @@
       "boiler_return_temperature": { "name": "Boiler return temperature" },
       "burner_status": { "name": "Burner status" },
       "gas_meter_ch": { "name": "Gas meter (CH)" },
+      "gas_meter_ch_today": { "name": "Gas meter (CH, today)" },
+      "gas_meter_ch_previous_day": { "name": "Gas meter (CH, previous day)" },
       "boiler_ot_slave_version": { "name": "Boiler OpenTherm slave version" },
       "boiler_ot_protocol_version": { "name": "Boiler OpenTherm protocol version" },
       "boiler_dhw_temperature": { "name": "DHW temperature" },
