@@ -453,9 +453,9 @@ def decode_f9f2_status(raw: int) -> str:
     return "idle"
 
 
-# Bits of f9f2 (bivalent_service_flags), kept for binary_sensor compatibility.
-HEAT_PUMP_DEMAND_MASK = (1 << 4) | (1 << 7)
-BOILER_DEMAND_MASK = (1 << 2) | (1 << 8)
+# Official f9f2 bits used by Intergas Xtend web-app (10.d1132c55.js / app.da72efe7.js):
+HEAT_PUMP_DEMAND_MASK = 1 << 7  # HeatpumpRequested
+BOILER_DEMAND_MASK = 1 << 8     # BoilerRequested
 
 API_CODES = [
     "4133",
