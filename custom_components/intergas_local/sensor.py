@@ -147,6 +147,7 @@ SENSOR_DEFINITIONS: list[XtendSensorSpec] = [
     XtendSensorSpec("5041", "xtend_currentCop", lambda d: _as_float(d, "5041", divisor=10), unit="thermal/kWh", state_class=SensorStateClass.MEASUREMENT, icon="mdi:gauge", translation_key="current_cop"),
     XtendSensorSpec("5077", "xtend_currentPowerThermal", lambda d: _as_float(d, "5077", divisor=1000), unit="kW", device_class=SensorDeviceClass.POWER, state_class=SensorStateClass.MEASUREMENT, icon="mdi:thermometer-lines", translation_key="current_power_thermal"),
     XtendSensorSpec("5088", "xtend_currentBoilerPowerThermal", lambda d: _as_float(d, "5088", divisor=1000), unit="kW", device_class=SensorDeviceClass.POWER, state_class=SensorStateClass.MEASUREMENT, icon="mdi:thermometer-lines", translation_key="current_boiler_power_thermal"),
+    XtendSensorSpec("50b5", "xtreme_gas_meter_ch_previous_day", lambda d: _as_float(d, "50b5", divisor=100), unit="m³", device_class=SensorDeviceClass.GAS, state_class=None, icon="mdi:meter-gas-outline", is_xtreme=True, translation_key="gas_meter_ch_previous_day"),
     XtendSensorSpec("50f2", "xtend_currentPowerElectric", lambda d: _as_int(d, "50f2"), unit="W", device_class=SensorDeviceClass.POWER, state_class=SensorStateClass.MEASUREMENT, icon="mdi:power-plug-outline", translation_key="current_power_electric"),
     XtendSensorSpec("777d", "xtend_heatpumpMode", lambda d: _mode_name(d, "777d", HEAT_PUMP_MODES), icon="mdi:fire", translation_key="heat_pump_mode"),
     XtendSensorSpec("79b3", "xtend_roomtemperature_1", lambda d: _as_float(d, "79b3", divisor=100), unit="°C", device_class=SensorDeviceClass.TEMPERATURE, state_class=SensorStateClass.MEASUREMENT, icon="mdi:home-thermometer-outline", translation_key="room_temperature"),
@@ -202,7 +203,8 @@ SENSOR_DEFINITIONS: list[XtendSensorSpec] = [
     XtendSensorSpec("8434", "xtreme_boiler_ot_control_setpoint", lambda d: _as_float(d, "8434", divisor=100), unit="°C", device_class=SensorDeviceClass.TEMPERATURE, state_class=SensorStateClass.MEASUREMENT, icon="mdi:thermometer", is_xtreme=True, translation_key="boiler_control_setpoint"),
     XtendSensorSpec("84d1", "xtreme_boiler_ot_modulation_level", lambda d: _as_float(d, "84d1", divisor=100), unit="%", state_class=SensorStateClass.MEASUREMENT, icon="mdi:percent", is_xtreme=True, translation_key="boiler_modulation_level"),
     XtendSensorSpec("844c", "xtreme_boiler_ot_ch_pressure", lambda d: _as_float(d, "844c", divisor=100), unit="bar", state_class=SensorStateClass.MEASUREMENT, icon="mdi:timeline-clock", is_xtreme=True, translation_key="boiler_ch_pressure"),
-    XtendSensorSpec("8e18", "xtreme_boiler_ot_flame_loss", lambda d: _as_int(d, "8e18"), icon="mdi:counter", is_xtreme=True, entity_category=EntityCategory.DIAGNOSTIC, translation_key="boiler_flame_loss_count"),
+    XtendSensorSpec("8e18", "xtreme_boiler_ot_flame_loss", lambda d: _as_int(d, "8e18"), icon="mdi:counter", is_xtreme=True, entity_category=EntityCategory.DIAGNOSTIC, translation_key="boiler_flame_loss_count"),     
+    XtendSensorSpec("99a2", "xtreme_gas_meter_ch_today", lambda d: _as_float(d, "99a2", divisor=100), unit="m³", device_class=SensorDeviceClass.GAS, state_class=SensorStateClass.TOTAL_INCREASING, icon="mdi:meter-gas", is_xtreme=True, translation_key="gas_meter_ch_today"),
     XtendSensorSpec("xtreme_delta_t", "xtreme_deltaT", lambda d: _calculate_delta_t(d, "625b", "623c"), unit="°C", device_class=SensorDeviceClass.TEMPERATURE, state_class=SensorStateClass.MEASUREMENT, icon="mdi:thermometer-check", is_xtreme=True, translation_key="xtreme_delta_t"),
 ]
 
