@@ -20,11 +20,12 @@ from homeassistant.helpers.entity_platform import AddEntitiesCallback
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
 
 from .const import (
+    BLOCK_REASON_CODES,
+    BLOCK_REASON_OPTIONS,
+    BLOCK_REASON_UNKNOWN,
     DOMAIN,
     ERROR_CODES,
     F9F2_OPTIONS,
-    F9F2_STATUS,
-    F9F2_UNKNOWN,
     HEAT_DEMAND_STATUS,
     HEAT_PUMP_MODES,
     LOCKOUT_CODES,
@@ -33,6 +34,8 @@ from .const import (
     WORKING_MODES,
     XTREME_BURNER_STATUS,
     build_device_infos,
+    decode_f9f2_flags,
+    decode_f9f2_status,
 )
 from .coordinator import XtendDataUpdateCoordinator
 
@@ -125,13 +128,21 @@ def _f9f2_state(data: dict[str, Any]) -> str | None:
     raw = _as_int(data, "f9f2")
     if raw is None:
         return None
-    return F9F2_STATUS.get(int(raw), F9F2_UNKNOWN)
+    return decode_f9f2_status(int(raw))
+
+
+def _block_reason_state(data: dict[str, Any]) -> str | None:
+    raw = _as_int(data, "7fec")
+    if raw is None:
+        return None
+    return BLOCK_REASON_CODES.get(int(raw), BLOCK_REASON_UNKNOWN)
 
 
 SENSOR_DEFINITIONS: list[XtendSensorSpec] = [
     XtendSensorSpec("4133", "xtend_errorCode", lambda d: _mode_name(d, "4133", ERROR_CODES), icon="mdi:alert-circle-outline", entity_category=EntityCategory.DIAGNOSTIC, translation_key="error_code"),
     XtendSensorSpec("47e0", "xtend_software_version", lambda d: _as_raw_value(d, "47e0"), entity_category=EntityCategory.DIAGNOSTIC, translation_key="software_version"),
     XtendSensorSpec("f9f2", "xtend_f9f2", lambda d: _f9f2_state(d), device_class=SensorDeviceClass.ENUM, options=F9F2_OPTIONS, icon="mdi:flag-outline", entity_category=EntityCategory.DIAGNOSTIC, translation_key="status_flags"),
+    XtendSensorSpec("7fec", "xtend_block_reason", lambda d: _block_reason_state(d), device_class=SensorDeviceClass.ENUM, options=BLOCK_REASON_OPTIONS, icon="mdi:hand-back-right-off-outline", entity_category=EntityCategory.DIAGNOSTIC, translation_key="block_reason"),
     XtendSensorSpec("503e", "xtend_currentHpPowerThermal", lambda d: _as_float(d, "503e", divisor=1000), unit="kW", device_class=SensorDeviceClass.POWER, state_class=SensorStateClass.MEASUREMENT, icon="mdi:thermometer-lines", translation_key="current_heat_pump_power_thermal"),
     XtendSensorSpec("5041", "xtend_currentCop", lambda d: _as_float(d, "5041", divisor=10), unit="thermal/kWh", state_class=SensorStateClass.MEASUREMENT, icon="mdi:gauge", translation_key="current_cop"),
     XtendSensorSpec("5077", "xtend_currentPowerThermal", lambda d: _as_float(d, "5077", divisor=1000), unit="kW", device_class=SensorDeviceClass.POWER, state_class=SensorStateClass.MEASUREMENT, icon="mdi:thermometer-lines", translation_key="current_power_thermal"),
@@ -278,7 +289,7 @@ class XtendRawSensor(CoordinatorEntity[XtendDataUpdateCoordinator], SensorEntity
 
 class XtendLastUpdateSensor(CoordinatorEntity[XtendDataUpdateCoordinator], SensorEntity):
     """Last successful API update timestamp"""
-    
+
     def __init__(self, coordinator: XtendDataUpdateCoordinator, entry_id: str, device_info: dict[str, Any] | None = None) -> None:
         super().__init__(coordinator)
         self._attr_name = "Last Update"
@@ -315,18 +326,26 @@ class XtendSensorEntity(CoordinatorEntity[XtendDataUpdateCoordinator], SensorEnt
 
     @property
     def extra_state_attributes(self) -> dict[str, Any] | None:
-        if self.entity_description.key != "f9f2":
-            return None
-        raw = _as_raw_value(self.coordinator.data or {}, "f9f2")
-        try:
-            number = int(str(raw))
-        except (TypeError, ValueError):
-            return None
-        return {
-            "value": number,
-            "binary": format(number, "016b"),
-            "bits_set": [bit for bit in range(16) if number >> bit & 1],
-        }
+        if self.entity_description.key == "f9f2":
+            raw = _as_raw_value(self.coordinator.data or {}, "f9f2")
+            try:
+                number = int(str(raw))
+            except (TypeError, ValueError):
+                return None
+            return {
+                "value": number,
+                "binary": format(number, "016b"),
+                "bits_set": [bit for bit in range(16) if number >> bit & 1],
+                "flags": decode_f9f2_flags(number),
+            }
+        if self.entity_description.key == "7fec":
+            raw = _as_raw_value(self.coordinator.data or {}, "7fec")
+            try:
+                number = int(str(raw))
+            except (TypeError, ValueError):
+                return None
+            return {"value": number}
+        return None
 
     @property
     def icon(self) -> str | None:
